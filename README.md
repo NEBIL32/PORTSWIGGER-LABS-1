@@ -1,21 +1,30 @@
 # PORTSWIGGER-LABS-1
+# Description 
 this repository contains the solution of the following portswigger lab.
-https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle 
+https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle
+
 # Analysis
+
 1. find the number of columns
-   'order by 2-- gave me ok 
+   
+   'order by 2-- gave me ok
+   
    'order by 3-- this gave me internal error so the column is two
+   
    number of column = 2
+   
    
    <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5334dfbb-aa4a-47c2-9766-6c6367ea29ea" />
 
-2. find data type of the column
+3. find data type of the column
    'union select 'text','text'--
+   
    we can easily determine the data type of both columns easily from the pet category it self
+   
     
    <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2a0c2704-3be1-4304-891c-3e028c3c1829" />
 
-3. find the table name
+5. find the table name
    to determine the table name i need to determine the version of the database and its name from given hint
 
    <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f2d8d353-c2f2-44b9-9faa-6fa4d906444f" />
@@ -29,7 +38,7 @@ https://portswigger.net/web-security/sql-injection/examining-the-database/lab-li
 
    <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/70c713ae-4cf8-4ca7-ad92-f140d279cc9d" />
 
-4. find columns that contain username and password
+6. find columns that contain username and password
    'union SELECT column_name,null FROM information_schema.columns WHERE table_name ='users_cbnlgp'-- this gave me list of columns of the table from that i have searched for username and password and get
    username_gwfmgn column1
    password_gpppcj column2
